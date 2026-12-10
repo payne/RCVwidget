@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-21
 **Project folder:** `/home/mpayne/git/RCVwidget`
-**Live site:** https://elections.appfarms.org
+**Live site:** https://elections.ojug.org (primary; also served at https://elections.appfarms.org)
 
 This file records the whole session: the original question, the design answer, the follow-up request, what was built and deployed, how it was tested, and the open caveats. Source code lives in the project files listed in [Files](#files) and is not copied here.
 
@@ -54,7 +54,7 @@ This file records the whole session: the original question, the design answer, t
 
 | Topic | Decision | Reason |
 |---|---|---|
-| Hosting | One Worker serves the API (`/api/*`) and static files from `public/`, on the custom domain `elections.appfarms.org` | Single deploy, free tier |
+| Hosting | One Worker serves the API (`/api/*`) and static files from `public/`, on the custom domain `elections.ojug.org` (plus `elections.appfarms.org`) | Single deploy, free tier |
 | Storage | D1 database `rcv-elections` | Strong consistency and enough free writes for ballots |
 | Widget script | Classic script with no dependencies (`widget.js`), not an ES module | Loading a module from another domain needs extra CORS setup. A classic script works anywhere. `_headers` still sets CORS on it |
 | Any-domain support | API sends `Access-Control-Allow-Origin: *` and uses no cookies or credentials | The widget must work on sites you don't own |
@@ -76,7 +76,7 @@ This file records the whole session: the original question, the design answer, t
 ### Widget: `<rcv-election>`
 
 ```html
-<script src="https://elections.appfarms.org/widget.js" defer></script>
+<script src="https://elections.ojug.org/widget.js" defer></script>
 <rcv-election
   election-id="example-com-board-2026"
   title="Board of Directors 2026"
@@ -167,7 +167,7 @@ Each round runs these steps in order:
 
 | Path | Purpose |
 |---|---|
-| `wrangler.jsonc` | Worker `rcv-elections`, custom domain `elections.appfarms.org`, assets, D1 binding (`database_id` `bae67ce2-1e2e-4096-b259-18ef76627bfa`), settings `RATE_LIMIT_PER_HOUR=30` and `RESULTS_CACHE_SECONDS=15` |
+| `wrangler.jsonc` | Worker `rcv-elections`, custom domains `elections.ojug.org` and `elections.appfarms.org`, assets, D1 binding (`database_id` `bae67ce2-1e2e-4096-b259-18ef76627bfa`), settings `RATE_LIMIT_PER_HOUR=30` and `RESULTS_CACHE_SECONDS=15` |
 | `package.json` | Scripts: `test`, `dev`, `db:migrate:local`, `db:migrate:remote`, `deploy`. Dev dependency: wrangler 4.166.0 |
 | `src/worker.js` | API and routing to static assets |
 | `migrations/0001_init.sql` | D1 schema |
@@ -230,7 +230,7 @@ One test first failed because the test data itself was wrong (A already had a ma
 npx wrangler d1 create rcv-elections                       # region WNAM
 # database_id written into wrangler.jsonc
 npx wrangler d1 migrations apply rcv-elections --remote
-npx wrangler deploy                                         # custom domain elections.appfarms.org
+npx wrangler deploy                                         # custom domains elections.ojug.org + elections.appfarms.org
 openssl rand -hex 32 | npx wrangler secret put IP_SALT
 ```
 
@@ -288,3 +288,7 @@ Added `docs/index.html`, a standalone page that loads `https://elections.appfarm
 - The page follows the visitor's light or dark setting and works at phone width.
 - **To publish:** in the repo go to Settings → Pages → Deploy from a branch → `main` / `/docs`.
 
+
+## elections.ojug.org is now the primary domain
+
+All links, embed snippets, the widget's fallback origin and the site branding ("OJUG Elections") now point at `https://elections.ojug.org`. `elections.appfarms.org` stays a custom domain on the same Worker and D1 database, so existing embeds that load `https://elections.appfarms.org/widget.js` keep working and see the same elections and ballots. The demo ballot keeps its id `appfarms-demo-lunch` so its existing votes are not orphaned.

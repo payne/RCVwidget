@@ -1,4 +1,4 @@
-// elections.appfarms.org — API for the <rcv-election> widget plus the static results site.
+// elections.ojug.org — API for the <rcv-election> widget plus the static results site.
 //
 // Static files in /public are served by Workers Static Assets before this code runs;
 // only requests that match no file (i.e. /api/*) reach fetch() below.

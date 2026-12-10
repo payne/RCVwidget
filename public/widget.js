@@ -1,9 +1,9 @@
 /*!
  * <rcv-election> — embeddable ranked-choice voting widget
- * https://elections.appfarms.org
+ * https://elections.ojug.org
  *
  * Usage:
- *   <script src="https://elections.appfarms.org/widget.js" defer></script>
+ *   <script src="https://elections.ojug.org/widget.js" defer></script>
  *   <rcv-election election-id="my-org-board-2026" title="Board election"
  *                 candidates="Alice|Bob|Carla" seats="1"></rcv-election>
  */
@@ -14,7 +14,7 @@
     try {
       return new URL(document.currentScript.src).origin;
     } catch {
-      return 'https://elections.appfarms.org';
+      return 'https://elections.ojug.org';
     }
   })();
 
@@ -329,7 +329,7 @@
 
       const footer = e
         ? `<footer><a href="${esc(this.resultsUrl)}" target="_blank" rel="noopener">Results &amp; how the count works ↗</a>
-           <span>Ranked-choice voting · elections.appfarms.org</span></footer>`
+           <span>Ranked-choice voting · elections.ojug.org</span></footer>`
         : '';
       this.root.innerHTML = `<style>${STYLE}</style><div class="card" part="card">${header}${body}${footer}
         <div class="sr" aria-live="polite">${esc(this._announce || '')}</div></div>`;

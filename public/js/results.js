@@ -45,7 +45,7 @@ async function main() {
 
 function renderPage(data) {
   const { election: e, result } = data;
-  document.title = `${e.title} · AppFarms Elections`;
+  document.title = `${e.title} · OJUG Elections`;
   const method = e.seats > 1 ? `Single transferable vote · ${e.seats} seats` : 'Instant runoff · 1 seat';
   const statusChip = data.demo
     ? `<span class="chip">Sample election</span>`

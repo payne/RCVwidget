@@ -1,16 +1,16 @@
-# RCV Widget: elections.appfarms.org
+# RCV Widget: elections.ojug.org
 
 An embeddable ranked-choice voting widget (`<rcv-election>`) and a results site that animates the count round by round.
 Runs on Cloudflare's free tier: one Worker (API plus static assets) and one D1 database.
 
-- **Live site:** https://elections.appfarms.org (also served at https://elections.ojug.org)
+- **Live site:** https://elections.ojug.org (also served at https://elections.appfarms.org)
 - **Sample counts:** `/election?demo=irv` (1 seat) and `/election?demo=stv` (3 seats)
 - **Results for an election:** `/election?id=<election-id>`
 
 ## Embed
 
 ```html
-<script src="https://elections.appfarms.org/widget.js" defer></script>
+<script src="https://elections.ojug.org/widget.js" defer></script>
 <rcv-election election-id="example-com-board-2026" title="Board 2026"
   candidates="Alice|Bob|Carla|Dev" seats="2" closes="2026-12-31T23:59:00Z"></rcv-election>
 ```
@@ -45,7 +45,7 @@ echo 'IP_SALT=dev' > .dev.vars
 npm run db:migrate:local
 npm run dev            # http://127.0.0.1:8787
 npm test
-npm run deploy         # → elections.appfarms.org and elections.ojug.org
+npm run deploy         # → elections.ojug.org and elections.appfarms.org
 ```
 
 New schema changes go in a new numbered file under `migrations/`. Then run `npm run db:migrate:remote`.

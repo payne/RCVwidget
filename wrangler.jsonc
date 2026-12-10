@@ -4,8 +4,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
   "routes": [
-    { "pattern": "elections.appfarms.org", "custom_domain": true },
-    { "pattern": "elections.ojug.org", "custom_domain": true }
+    { "pattern": "elections.ojug.org", "custom_domain": true },
+    { "pattern": "elections.appfarms.org", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",
