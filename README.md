@@ -3,7 +3,7 @@
 An embeddable ranked-choice voting widget (`<rcv-election>`) and a results site that animates the count round by round.
 Runs on Cloudflare's free tier: one Worker (API plus static assets) and one D1 database.
 
-- **Live site:** https://elections.appfarms.org
+- **Live site:** https://elections.appfarms.org (also served at https://elections.ojug.org)
 - **Sample counts:** `/election?demo=irv` (1 seat) and `/election?demo=stv` (3 seats)
 - **Results for an election:** `/election?id=<election-id>`
 
@@ -45,7 +45,7 @@ echo 'IP_SALT=dev' > .dev.vars
 npm run db:migrate:local
 npm run dev            # http://127.0.0.1:8787
 npm test
-npm run deploy         # → elections.appfarms.org
+npm run deploy         # → elections.appfarms.org and elections.ojug.org
 ```
 
 New schema changes go in a new numbered file under `migrations/`. Then run `npm run db:migrate:remote`.
